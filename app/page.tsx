@@ -11,7 +11,7 @@ export default function HomePage() {
           alt="Cypress slough and black water at first light"
           fill
           priority
-          className="object-cover"
+          className="hero-drift object-cover"
           sizes="100vw"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-forest via-forest/70 to-forest/25" />
@@ -27,6 +27,11 @@ export default function HomePage() {
             buggy days, on our own ground at {property.street}, {property.city}.
             Prairie, slough, and hammock in {property.country}.
           </p>
+          <ul className="mt-6 flex flex-wrap gap-2 text-xs uppercase tracking-[0.16em] text-bone/80">
+            <li className="rounded-sm border border-gold/30 px-3 py-1">Private land</li>
+            <li className="rounded-sm border border-gold/30 px-3 py-1">Small parties</li>
+            <li className="rounded-sm border border-gold/30 px-3 py-1">Deposit holds the date</li>
+          </ul>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link
               href="/book?experience=gladiator"
@@ -84,10 +89,11 @@ export default function HomePage() {
       </section>
 
       <section className="border-y border-gold/20 bg-forest-deep">
-        <div className="mx-auto grid max-w-6xl gap-px bg-gold/20 sm:grid-cols-3">
+        <div className="mx-auto grid max-w-6xl gap-px bg-gold/20 sm:grid-cols-2 lg:grid-cols-4">
           {[
             ["Alligator", "From $700", "/hunts"],
             ["Hogs", "From $325", "/hunts#hogs"],
+            ["Osceola", "From $2,800", "/hunts#osceola"],
             ["Camp", "From $35", "/camping"],
           ].map(([label, price, href]) => (
             <Link key={label} href={href} className="bg-forest-deep px-6 py-8 hover:bg-forest-mist">

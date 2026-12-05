@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces, Outfit } from "next/font/google";
 import { JsonLd } from "@/components/JsonLd";
+import { MobileBookBar } from "@/components/MobileBookBar";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { property, siteUrl } from "@/lib/content";
@@ -53,7 +54,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${sans.variable} ${display.variable}`}>
-      <body className="min-h-screen bg-forest font-sans text-bone antialiased">
+      <body className="min-h-screen bg-forest pb-20 font-sans text-bone antialiased lg:pb-0">
         <a
           href="#content"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:bg-gold focus:px-3 focus:py-2 focus:text-forest"
@@ -84,6 +85,7 @@ export default function RootLayout({
           {children}
         </main>
         <SiteFooter />
+        <MobileBookBar />
       </body>
     </html>
   );

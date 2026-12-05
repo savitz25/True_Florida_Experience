@@ -20,3 +20,22 @@ body {
   outline: 2px solid #d4af37;
   outline-offset: 3px;
 }
+
+@keyframes hero-drift {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.05);
+  }
+}
+
+.hero-drift {
+  animation: hero-drift 32s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-drift {
+    animation: none;
+  }
+}

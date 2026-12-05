@@ -72,7 +72,11 @@ export default function HuntsPage() {
       <section id="hogs" className="scroll-mt-24 border-t border-gold/20 bg-forest-deep">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-16 sm:px-6 lg:grid-cols-2">
           {otherHunts.map((hunt) => (
-            <article key={hunt.id} className="overflow-hidden rounded-sm border border-gold/20 bg-forest-card">
+            <article
+              key={hunt.id}
+              id={hunt.id}
+              className="scroll-mt-24 overflow-hidden rounded-sm border border-gold/20 bg-forest-card"
+            >
               <div className="relative aspect-[3/2]">
                 <Image
                   src={hunt.image ?? "/images/dawn-prairie.jpg"}

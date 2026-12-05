@@ -404,7 +404,7 @@ export const faqs = [
   {
     question: "Is a booking request a confirmed date?",
     answer:
-      "No. The form holds your request on the page and tells the lodge what you want. The date is confirmed only after we check season, license, water, and the deposit.",
+      "No. The form saves the request for the lodge. The date is confirmed only after we check season, license, water, and the deposit.",
   },
 ];
 

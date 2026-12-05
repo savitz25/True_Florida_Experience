@@ -9,29 +9,55 @@ type InquiryFormProps = {
 };
 
 export function InquiryForm({ intent, initialExperience = "" }: InquiryFormProps) {
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [message, setMessage] = useState("");
   const defaultExperience = useMemo(() => {
     return bookable.some((item) => item.id === initialExperience)
       ? initialExperience
       : "";
   }, [initialExperience]);
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const name = String(data.get("name") ?? "").trim();
-    const contact = String(data.get("contact") ?? "").trim();
-    if (!name || !contact) return;
-    setSent(true);
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    setStatus("sending");
+    setMessage("");
+    try {
+      const response = await fetch("/api/inquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          intent,
+          name: data.get("name"),
+          contact: data.get("contact"),
+          experience: data.get("experience"),
+          date: data.get("date") ?? "",
+          party: data.get("party") ?? "",
+          note: data.get("note") ?? "",
+          company: data.get("company") ?? "",
+        }),
+      });
+      const payload = (await response.json()) as { error?: string };
+      if (!response.ok) {
+        setStatus("error");
+        setMessage(payload.error || "The lodge book did not take the request.");
+        return;
+      }
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+      setMessage("The lodge book did not take the request. Check the connection and try again.");
+    }
   }
 
-  if (sent) {
+  if (status === "sent") {
     return (
       <div className="rounded-sm border border-gold/40 bg-forest-card p-6" role="status">
-        <p className="font-display text-3xl text-bone">Request received.</p>
+        <p className="font-display text-3xl text-bone">Request saved.</p>
         <p className="mt-3 leading-7 text-moss">
-          This preview holds the request on this page. The lodge will confirm
-          dates, license needs, and the deposit before anything is booked.
+          The lodge has this request. It is not a confirmed date. We still check
+          season, license, water, and the deposit before anything is booked.
         </p>
       </div>
     );
@@ -39,6 +65,10 @@ export function InquiryForm({ intent, initialExperience = "" }: InquiryFormProps
 
   return (
     <form onSubmit={onSubmit} className="grid gap-4">
+      <label className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
+        Company
+        <input name="company" tabIndex={-1} autoComplete="off" />
+      </label>
       <label className="grid gap-2 text-sm">
         <span className="text-bone">Name</span>
         <input
@@ -53,7 +83,7 @@ export function InquiryForm({ intent, initialExperience = "" }: InquiryFormProps
         <input
           name="contact"
           required
-          autoComplete="tel"
+          autoComplete="on"
           className="rounded-sm border border-gold/30 bg-forest-deep px-3 py-3 text-bone"
         />
       </label>
@@ -108,12 +138,26 @@ export function InquiryForm({ intent, initialExperience = "" }: InquiryFormProps
           }
         />
       </label>
+      {status === "error" ? (
+        <p className="text-sm text-gold-bright" role="alert">
+          {message}
+        </p>
+      ) : null}
       <button
         type="submit"
-        className="rounded-sm bg-gold px-5 py-3 font-semibold text-forest hover:bg-gold-bright"
+        disabled={status === "sending"}
+        className="rounded-sm bg-gold px-5 py-3 font-semibold text-forest hover:bg-gold-bright disabled:opacity-60"
       >
-        {intent === "book" ? "Request this date" : "Send to the lodge"}
+        {status === "sending"
+          ? "Sending"
+          : intent === "book"
+            ? "Request this date"
+            : "Send to the lodge"}
       </button>
+      <p className="text-xs leading-5 text-moss">
+        A saved request still waits on season, license, and a deposit. We do not
+        charge this form.
+      </p>
     </form>
   );
 }
