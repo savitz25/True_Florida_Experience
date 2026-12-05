@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 };
 
 type BookPageProps = {
-  searchParams: Promise<{ experience?: string }> | { experience?: string };
+  searchParams: Promise<{ experience?: string }>;
 };
 
 export default async function BookPage({ searchParams }: BookPageProps) {
