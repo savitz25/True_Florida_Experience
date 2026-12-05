@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { featured, property, reasons } from "@/lib/content";
+import { faqs, featured, lodgeNotes, processSteps, property, reasons } from "@/lib/content";
 
 export default function HomePage() {
   return (
@@ -23,8 +23,9 @@ export default function HomePage() {
             {property.line}
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-8 text-bone/90">
-            Alligator hunts, airboat water, and swamp buggies on our own ground
-            at {property.street}.
+            Alligator, hog, and Osceola turkey hunts, plus airboat and swamp
+            buggy days, on our own ground at {property.street}, {property.city}.
+            Prairie, slough, and hammock in {property.country}.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link
@@ -123,6 +124,63 @@ export default function HomePage() {
           >
             About the property
           </Link>
+        </div>
+      </section>
+
+      <section className="border-t border-gold/20 bg-forest-deep">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+          <p className="text-xs uppercase tracking-[0.28em] text-gold">How a day gets booked</p>
+          <h2 className="mt-2 font-display text-4xl text-bone sm:text-5xl">Four steps, then the land.</h2>
+          <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {processSteps.map((step, index) => (
+              <li key={step.title} className="border-t border-gold/30 pt-4">
+                <p className="font-display text-3xl text-gold">0{index + 1}</p>
+                <h3 className="mt-2 font-display text-2xl text-bone">{step.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-moss">{step.copy}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+        <p className="text-xs uppercase tracking-[0.28em] text-gold">From the lodge book</p>
+        <h2 className="mt-2 max-w-2xl font-display text-4xl text-bone sm:text-5xl">
+          What parties ask for.
+        </h2>
+        <p className="mt-4 max-w-2xl leading-7 text-moss">
+          These are the lodge’s notes on the days people request. They are not
+          guest reviews, and they are not a harvest promise.
+        </p>
+        <div className="mt-8 grid gap-4 lg:grid-cols-3">
+          {lodgeNotes.map((note) => (
+            <blockquote key={note.title} className="rounded-sm border border-gold/20 bg-forest-card p-5">
+              <p className="font-display text-2xl text-gold">{note.title}</p>
+              <p className="mt-3 leading-7 text-bone/90">{note.copy}</p>
+            </blockquote>
+          ))}
+        </div>
+      </section>
+
+      <section className="border-t border-gold/20">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-xs uppercase tracking-[0.28em] text-gold">Before you drive</p>
+              <h2 className="mt-2 font-display text-4xl text-bone">A few straight answers</h2>
+            </div>
+            <Link href="/faq" className="text-gold hover:text-gold-bright">
+              All questions
+            </Link>
+          </div>
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
+            {faqs.slice(0, 3).map((item) => (
+              <article key={item.question} className="border-t border-gold/30 pt-4">
+                <h3 className="font-display text-2xl text-bone">{item.question}</h3>
+                <p className="mt-2 text-sm leading-6 text-moss">{item.answer}</p>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
     </>

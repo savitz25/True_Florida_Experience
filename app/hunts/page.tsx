@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
-import { gatorTiers, otherHunts } from "@/lib/content";
+import { gatorIncluded, gatorTiers, hogDetails, otherHunts, turkeyDetails } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Hunts",
   description:
-    "Tiered private-land alligator hunts from Gladiator at $700 to Apex at $12,500, plus hog hunts and Osceola turkey.",
+    "Private-land alligator hunts in Arcadia from Gladiator at $700 to Apex at $12,500, plus wild hog hunts and guided Osceola turkey in DeSoto County.",
 };
 
 export default function HuntsPage() {
@@ -25,9 +25,16 @@ export default function HuntsPage() {
         <h2 className="font-display text-4xl text-bone">Alligator</h2>
         <p className="mt-3 max-w-2xl leading-7 text-moss">
           Price is per hunter for one alligator in the booked class. A guide is
-          included. Harvest handling is part of the day. We do not promise a
-          specific animal.
+          included. Harvest support is part of the day when an alligator is taken.
+          We do not promise a specific animal. Processing and taxidermy are separate.
         </p>
+        <ul className="mt-6 grid gap-2 text-sm text-bone/90 sm:grid-cols-2">
+          {gatorIncluded.map((item) => (
+            <li key={item} className="border-t border-gold/20 pt-2">
+              {item}
+            </li>
+          ))}
+        </ul>
         <ol className="mt-8 grid gap-4">
           {gatorTiers.map((tier, index) => (
             <li
@@ -82,6 +89,11 @@ export default function HuntsPage() {
                 <h2 className="mt-2 font-display text-4xl text-bone">{hunt.name}</h2>
                 <p className="mt-2 font-display text-3xl text-gold">{hunt.priceLabel}</p>
                 <p className="mt-3 leading-7 text-moss">{hunt.summary}</p>
+                <ul className="mt-4 grid gap-2 text-sm text-bone/90">
+                  {(hunt.id === "osceola" ? turkeyDetails.included : hogDetails.included).map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
                 <Link
                   href={`/book?experience=${hunt.id}`}
                   className="mt-6 inline-block rounded-sm bg-gold px-4 py-2 font-semibold text-forest hover:bg-gold-bright"
@@ -92,6 +104,15 @@ export default function HuntsPage() {
             </article>
           ))}
         </div>
+      </section>
+
+      <section className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2">
+        {[hogDetails, turkeyDetails].map((block) => (
+          <article key={block.title}>
+            <h2 className="font-display text-4xl text-bone">{block.title}</h2>
+            <p className="mt-4 leading-7 text-moss">{block.lede}</p>
+          </article>
+        ))}
       </section>
     </>
   );

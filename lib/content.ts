@@ -3,8 +3,15 @@ export const property = {
   line: "True Florida. Private Land. Unforgettable.",
   street: "1280 SE Kitchen Dr",
   city: "Arcadia, Florida",
+  region: "DeSoto County",
+  country: "Peace River country",
   maps: "https://maps.google.com/?q=1280+SE+Kitchen+Dr,+Arcadia,+FL",
+  mapEmbed:
+    "https://maps.google.com/maps?q=1280+SE+Kitchen+Dr,+Arcadia,+FL&z=14&output=embed",
 };
+
+export const siteUrl =
+  "https://true-florida-experience-git-main-savitz25-s-projects.vercel.app";
 
 export type Offer = {
   id: string;
@@ -207,41 +214,197 @@ export const gallery = [
     src: "/images/hero-slough.jpg",
     alt: "Cypress slough at first light",
     caption: "The slough at first light",
+    place: "Private slough",
+    group: "Water",
   },
   {
     src: "/images/gator-bank.jpg",
     alt: "Alligator on a dark bank",
     caption: "Class water",
+    place: "Alligator water",
+    group: "Water",
   },
   {
     src: "/images/airboat-sawgrass.jpg",
     alt: "Airboat in sawgrass",
     caption: "Airboat, golden hour",
-  },
-  {
-    src: "/images/swamp-buggy.jpg",
-    alt: "Swamp buggy on a prairie trail",
-    caption: "Buggy trail",
-  },
-  {
-    src: "/images/oak-camp.jpg",
-    alt: "Campsite under live oaks",
-    caption: "Camp under the oaks",
-  },
-  {
-    src: "/images/hammock-light.jpg",
-    alt: "Light through an oak hammock",
-    caption: "Hammock",
-  },
-  {
-    src: "/images/dawn-prairie.jpg",
-    alt: "Prairie meeting wetland at dawn",
-    caption: "Prairie to water",
+    place: "Sawgrass",
+    group: "Water",
   },
   {
     src: "/images/night-water.jpg",
     alt: "Black water at blue hour",
     caption: "Blue hour",
+    place: "Open water",
+    group: "Water",
+  },
+  {
+    src: "/images/swamp-buggy.jpg",
+    alt: "Swamp buggy on a prairie trail",
+    caption: "Buggy trail",
+    place: "Dry prairie",
+    group: "Prairie",
+  },
+  {
+    src: "/images/dawn-prairie.jpg",
+    alt: "Prairie meeting wetland at dawn",
+    caption: "Prairie to water",
+    place: "Prairie edge",
+    group: "Prairie",
+  },
+  {
+    src: "/images/hammock-light.jpg",
+    alt: "Light through an oak hammock",
+    caption: "Hammock",
+    place: "Oak hammock",
+    group: "Prairie",
+  },
+  {
+    src: "/images/oak-camp.jpg",
+    alt: "Campsite under live oaks",
+    caption: "Camp under the oaks",
+    place: "Camp",
+    group: "Camp",
+  },
+];
+
+export const galleryGroups = ["All", "Water", "Prairie", "Camp"] as const;
+
+export const gatorIncluded = [
+  "A guide on private water at 1280 SE Kitchen Dr",
+  "One alligator in the booked size class, if the day produces one",
+  "Harvest support on the water when an alligator is taken",
+  "Season, license, and alligator-permit check before a deposit",
+];
+
+export const hogDetails = {
+  title: "Wild hog on the prairie",
+  lede: "Hogs use the dry prairie and the hammock edge on the same private tract as the boats. Day hunts start at $325 a hunter. Night hunts start at $495.",
+  included: [
+    "Guide on our ground, day or night as booked",
+    "Prairie and oak-hammock edges, not a public lease",
+    "A date held only after the lodge confirms the party",
+  ],
+};
+
+export const turkeyDetails = {
+  title: "Osceola turkey, in season",
+  lede: "Osceola is the Florida bird. We hunt it on our hammock and prairie edge, only while the season is open. A three-day guided hunt is $2,800. A four-day is $3,600.",
+  included: [
+    "Guided days on private ground",
+    "The guest holds the Florida hunting license and the turkey tag",
+    "The lodge confirms the season before a deposit is due",
+  ],
+};
+
+export const tourIncluded: Record<string, string[]> = {
+  airboat: [
+    "About an hour on private sawgrass and slough",
+    "Shared seats from $65, sunset run from $85",
+    "A boat of your own when the lodge has one open — ask when you book",
+    "Wildlife as it is that morning, not a scripted show",
+  ],
+  buggy: [
+    "A high seat over palmetto, pine, and prairie",
+    "Shared ride from $55, a slower photo hour from $75",
+    "The dry side of the same property as the airboat",
+  ],
+  combo: [
+    "Airboat and swamp buggy in one visit for $109 a person",
+    "Morning eco walk plus airboat for $95",
+    "Both machines stay on our ground in Arcadia",
+  ],
+};
+
+export const campIncluded: Record<string, string[]> = {
+  primitive: [
+    "Tent site under the oaks",
+    "Fire ring and room to park",
+    "No hookups",
+    "$35 a night",
+  ],
+  improved: [
+    "Level pad and picnic table",
+    "Electric, with water close by",
+    "Still a quiet site, not a park loop",
+    "$55 a night",
+  ],
+};
+
+export const processSteps = [
+  {
+    title: "Name the day",
+    copy: "Tell us the alligator class, the hog hunt, the turkey dates, the boat, the buggy, or the campsite.",
+  },
+  {
+    title: "We check the book",
+    copy: "The lodge looks at season, the guest’s license and tags, party size, and whether the water will take a boat.",
+  },
+  {
+    title: "A deposit holds it",
+    copy: "A request is not a booking. The date is held when the deposit is set. Weather can move the day or the date.",
+  },
+  {
+    title: "Meet at the lodge",
+    copy: "Check-in is at 1280 SE Kitchen Dr, Arcadia. Camp, boat, and hunt start from the same ground.",
+  },
+];
+
+export const lodgeNotes = [
+  {
+    title: "First alligator day",
+    copy: "Most first parties book Gladiator. They want a half day, a guide, and the 4–6 foot class, not a promise of a named animal.",
+  },
+  {
+    title: "Hogs before dark, or after",
+    copy: "Hog parties ask for the prairie and the hammock edge. Day is $325. Night is $495. We book one or the other on purpose.",
+  },
+  {
+    title: "Both machines",
+    copy: "Tour parties who have one afternoon take Water and Prairie: airboat and swamp buggy for $109, then they drive home.",
+  },
+];
+
+export const faqs = [
+  {
+    question: "Where is True Florida Experience?",
+    answer:
+      "The lodge is at 1280 SE Kitchen Dr, Arcadia, Florida, in DeSoto County. Arcadia is Peace River country. Hunts, airboat tours, swamp buggy rides, and camping stay on our private prairie, slough, and oak hammock. This is not a public-ramp trip.",
+  },
+  {
+    question: "Do you guarantee a specific alligator?",
+    answer:
+      "No. You book a size class: Gladiator 4–6 ft, Marsh 6–8 ft, Bull 8–10 ft, Trophy 10–12 ft, or Apex 12 ft and over. The price is for one alligator in that class if the day produces one. We do not sell a named animal.",
+  },
+  {
+    question: "Who brings the hunting license and tags?",
+    answer:
+      "The guest does. Florida hunting licenses, alligator permits, and turkey tags stay with the hunter. We confirm the legal season before a deposit is due.",
+  },
+  {
+    question: "What is included on an alligator hunt?",
+    answer:
+      "A guide on our water, harvest support if an alligator is taken, and a party kept small. The class you book is the class we hunt. Processing, taxidermy, and travel to Arcadia are not part of the posted price.",
+  },
+  {
+    question: "Can I hunt hogs and turkey on the same land?",
+    answer:
+      "Yes. Wild hog day hunts start at $325 and night hunts at $495. Guided Osceola turkey is $2,800 for three days and $3,600 for four, in season. Both are on this property.",
+  },
+  {
+    question: "What do the airboat and swamp buggy tours include?",
+    answer:
+      "Airboat eco-tours are about an hour, from $65 shared or $85 at sunset. Swamp buggy rides start at $55, or $75 for a slower photo hour. The combo is $109. A morning eco walk plus airboat is $95. You see the country as it is that day.",
+  },
+  {
+    question: "Can I camp where I hunt?",
+    answer:
+      "Yes. Primitive sites are $35 a night: tent space, a fire ring, and no hookups. Improved sites are $55: a level pad, picnic table, electric, and water close by. Fires stay in the ring. Quiet hours follow dark because the hunt starts early.",
+  },
+  {
+    question: "Is a booking request a confirmed date?",
+    answer:
+      "No. The form holds your request on the page and tells the lodge what you want. The date is confirmed only after we check season, license, water, and the deposit.",
   },
 ];
 

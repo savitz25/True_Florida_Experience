@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
-import { tours } from "@/lib/content";
+import { tourIncluded, tours } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Tours",
   description:
-    "Airboat eco-tours from $65, swamp buggy rides from $55, and combo days on private land in Arcadia, Florida.",
+    "Airboat eco-tours from $65 and swamp buggy rides from $55 on private sawgrass and prairie in Arcadia, DeSoto County.",
 };
 
 export default function ToursPage() {
@@ -43,6 +43,11 @@ export default function ToursPage() {
               <h2 className="mt-2 font-display text-4xl text-bone">{tour.name}</h2>
               <p className="mt-3 font-display text-4xl text-gold">{tour.priceLabel}</p>
               <p className="mt-4 leading-7 text-moss">{tour.summary}</p>
+              <ul className="mt-4 grid gap-2 text-sm text-bone/90">
+                {(tourIncluded[tour.id] ?? []).map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
               <Link
                 href={`/book?experience=${tour.id}`}
                 className="mt-6 inline-flex w-fit rounded-sm bg-gold px-5 py-3 font-semibold text-forest hover:bg-gold-bright"

@@ -30,6 +30,12 @@ export function SiteFooter() {
           <Link className="text-bone hover:text-gold" href="/camping">
             Camping
           </Link>
+          <Link className="text-bone hover:text-gold" href="/faq">
+            FAQ
+          </Link>
+          <Link className="text-bone hover:text-gold" href="/about">
+            The Property
+          </Link>
           <Link
             href="/book"
             className="mt-2 rounded-sm bg-gold px-4 py-2 font-semibold text-forest hover:bg-gold-bright"

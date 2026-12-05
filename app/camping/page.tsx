@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
-import { camps } from "@/lib/content";
+import { PropertyMap } from "@/components/PropertyMap";
+import { campIncluded, camps } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Camping",
   description:
-    "Primitive campsites from $35 and improved sites from $55 on private land in Arcadia, Florida.",
+    "Camp on the same private Arcadia property as the hunts. Primitive sites from $35 and improved sites from $55 a night.",
 };
 
 export default function CampingPage() {
@@ -37,6 +38,11 @@ export default function CampingPage() {
               <h2 className="mt-2 font-display text-4xl text-bone">{camp.name}</h2>
               <p className="mt-2 font-display text-4xl text-gold">{camp.priceLabel}</p>
               <p className="mt-3 leading-7 text-moss">{camp.summary}</p>
+              <ul className="mt-4 grid gap-2 text-sm text-bone/90">
+                {(campIncluded[camp.id] ?? []).map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
               <Link
                 href={`/book?experience=${camp.id}`}
                 className="mt-6 inline-block rounded-sm bg-gold px-4 py-2 font-semibold text-forest hover:bg-gold-bright"
@@ -56,6 +62,9 @@ export default function CampingPage() {
             <li>Primitive means no hookups. Improved adds a pad, table, and electric.</li>
             <li>Check-in is at 1280 SE Kitchen Dr, Arcadia.</li>
           </ul>
+          <div className="mt-8">
+            <PropertyMap />
+          </div>
         </div>
       </section>
     </>

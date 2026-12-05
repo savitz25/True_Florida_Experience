@@ -9,6 +9,7 @@ const links = [
   { href: "/tours", label: "Tours" },
   { href: "/camping", label: "Camping" },
   { href: "/gallery", label: "Gallery" },
+  { href: "/faq", label: "FAQ" },
   { href: "/about", label: "The Property" },
   { href: "/contact", label: "Contact" },
 ];

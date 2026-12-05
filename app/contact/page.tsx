@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { InquiryForm } from "@/components/InquiryForm";
+import { PropertyMap } from "@/components/PropertyMap";
 import { property } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -27,6 +28,9 @@ export default function ContactPage() {
         <a className="mt-4 inline-block text-gold hover:text-gold-bright" href={property.maps}>
           Open in maps
         </a>
+        <div className="mt-8">
+          <PropertyMap />
+        </div>
       </div>
       <InquiryForm intent="contact" />
     </section>

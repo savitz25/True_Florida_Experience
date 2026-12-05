@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { PropertyMap } from "@/components/PropertyMap";
 import { property } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "About the Property",
   description:
-    "True Florida Experience is based at 1280 SE Kitchen Dr, Arcadia, Florida. Private prairie, slough, and hammock.",
+    "Private prairie, slough, and oak hammock at 1280 SE Kitchen Dr, Arcadia, Florida, in DeSoto County and Peace River country.",
 };
 
 export default function AboutPage() {
@@ -32,9 +33,10 @@ export default function AboutPage() {
       <article className="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.2fr_0.8fr]">
         <div className="space-y-5 text-lg leading-8 text-bone/90">
           <p>
-            True Florida Experience is based at {property.street}, {property.city}.
-            The land is private: dry prairie, wet slough, and oak hammock on the
-            same piece of ground.
+            True Florida Experience is based at {property.street}, {property.city},
+            in {property.region}. Arcadia is {property.country}. The land we book
+            is private: dry prairie, wet slough, and oak hammock on the same piece
+            of ground, not a public ramp on the river.
           </p>
           <p>
             Alligator hunts stay on water we control. Airboats run the sawgrass.
@@ -65,6 +67,16 @@ export default function AboutPage() {
             Book Now
           </Link>
         </aside>
+        <div className="lg:col-span-2">
+          <h2 className="font-display text-3xl text-bone">Find the gate</h2>
+          <p className="mt-3 max-w-2xl leading-7 text-moss">
+            Hunts, tours, and camp check in at the same address. Use the pin,
+            then tell the lodge what time you expect to roll in.
+          </p>
+          <div className="mt-6">
+            <PropertyMap />
+          </div>
+        </div>
       </article>
     </>
   );
